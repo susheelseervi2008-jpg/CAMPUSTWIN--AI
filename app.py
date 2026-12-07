@@ -606,15 +606,17 @@ elif page == "AI Assistant":
 
             answer = result["message"]["content"]
 
-       except Exception:
-    answer = (
-        "🤖 CampusTwin AI is available when running CampusTwin "
-        "locally with Ollama installed.\n\n"
-        "The public website cannot access Ollama running on your "
-        "personal laptop. Please run the project locally to use "
-        "the AI chatbot.\n\n"
-        "All other CampusTwin features are available on the public website!"
-    )
+        
+        except Exception:
+            answer = (
+                "🤖 CampusTwin AI is available when running CampusTwin "
+                "locally with Ollama installed.\n\n"
+                "The public website cannot access Ollama running on your "
+                "personal laptop. Please run the project locally to use "
+                "the AI chatbot.\n\n"
+                "All other CampusTwin features are available on the public website!"
+            )
+
 
 
         st.session_state.campus_chat_history.append(
