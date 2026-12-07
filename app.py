@@ -56,7 +56,15 @@ st.caption("SMART CAMPUS • DIGITAL TWIN • RESOURCE INTELLIGENCE")
 st.sidebar.title("CAMPUSTWIN")
 page = st.sidebar.radio(
     "Navigation",
-    ["Overview", "Campus View", "Resource Monitoring", "AI Assistant"]
+   [
+    "Overview",
+    "Campus View",
+    "Resource Monitoring",
+    "AI Assistant",
+    "AI Smart Alerts",
+    "Energy Score",
+    "Live Simulation"
+]
 )
 
 # ---------- CAMPUS DATA ----------
@@ -625,7 +633,68 @@ elif page == "AI Assistant":
 
         with st.chat_message("assistant"):
             st.markdown(answer)
-            
+
+elif page == "AI Smart Alerts":
+    st.header("🤖 AI Smart Alert System")
+
+    st.write(
+        "CampusTwin analyses simulated electricity readings "
+        "and identifies buildings with unusually high consumption."
+    )
+
+    alert_data = []
+
+    for building, details in buildings.items():
+        usage = details["electricity"]
+
+        if usage >= 400:
+            status = "High Consumption"
+            recommendation = "Check unnecessary electrical usage"
+        elif usage >= 300:
+            status = "Moderate Consumption"
+            recommendation = "Monitor electricity usage"
+        else:
+            status = "Normal"
+            recommendation = "Consumption is within demo limits"
+
+        alert_data.append({
+            "Building": building,
+            "Electricity (kWh)": usage,
+            "AI Status": status,
+            "Recommendation": recommendation
+        })
+
+    alert_df = pd.DataFrame(alert_data)
+
+    high_count = sum(
+        1 for item in alert_data
+        if item["AI Status"] == "High Consumption"
+    )
+
+    col1, col2 = st.columns(2)
+    col1.metric("Buildings Analysed", len(buildings))
+    col2.metric("High Usage Alerts", high_count)
+
+    st.subheader("📊 AI Analysis Report")
+    st.dataframe(alert_df, use_container_width=True)
+
+    st.subheader("⚡ Electricity Usage Analysis")
+    st.bar_chart(
+        alert_df.set_index("Building")["Electricity (kWh)"]
+    )
+
+    if high_count > 0:
+        st.warning(
+            f"AI Alert: {high_count} building(s) have high "
+            "electricity consumption in this demo."
+        )
+    else:
+        st.success("All buildings are within demo limits.")
+
+    st.caption(
+        "Demonstration only: rule-based analysis of simulated readings, "
+        "not a trained AI model or live sensor data."
+    )
 # ---------- FOOTER ----------
 st.divider()
 st.caption("CampusTwin AI | BTech Project | Prototype using simulated data")
